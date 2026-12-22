@@ -62,3 +62,35 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.small{font-si
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.feature,.follow,.about-strip{grid-template-columns:1fr}.article{grid-template-columns:1fr}.facts{position:static;order:-1}.tips{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.menu-btn{display:block}.nav nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--forest);flex-direction:column;padding:18px 22px}.nav nav.open{display:flex}.hero .wrap{padding:72px 22px 64px}section{padding:50px 0}.follow{padding:30px 24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card:hover img{transform:none}}
+
+/* --- Professional motion pack --- */
+html{scroll-behavior:smooth}
+header.site{transition:box-shadow .35s ease}
+header.site.scrolled{box-shadow:0 10px 30px rgba(8,28,21,.35)}
+.nav nav a{position:relative;padding-bottom:3px}
+.nav nav a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--marigold);transition:width .3s ease}
+.nav nav a:hover:after,.nav nav a[aria-current]:after{width:100%}
+.hero img.bg{animation:heroZoom 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+.hero .kicker,.hero h1,.hero p,.hero .actions,.hero .route{animation:heroIn .9s cubic-bezier(.22,.8,.3,1) both}
+.hero h1{animation-delay:.12s}.hero p{animation-delay:.26s}.hero .actions{animation-delay:.4s}.hero .route{animation-delay:.54s}
+@keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(8,28,21,.28)}
+.btn:active{transform:translateY(0)}
+.card{transition:transform .35s ease,box-shadow .35s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(18,40,30,.18)}
+.card img{transition:transform .7s cubic-bezier(.22,.8,.3,1)}
+.card:hover img{transform:scale(1.08)}
+.feature{transition:box-shadow .35s ease}.feature:hover{box-shadow:0 26px 54px rgba(18,40,30,.22)}
+.feature img{transition:transform .8s cubic-bezier(.22,.8,.3,1)}
+.feature:hover img{transform:scale(1.03)}
+.tip{transition:transform .3s ease,box-shadow .3s ease}
+.tip:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(18,40,30,.14)}
+.gallery figure{overflow:hidden;border-radius:14px}
+.gallery img,.gallery video{transition:transform .7s cubic-bezier(.22,.8,.3,1)}
+.gallery figure:hover img{transform:scale(1.05)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.grid .card:nth-child(2){transition-delay:.06s}.grid .card:nth-child(3){transition-delay:.12s}.grid .card:nth-child(4){transition-delay:.18s}
+@media(prefers-reduced-motion:reduce){.hero img.bg,.hero .kicker,.hero h1,.hero p,.hero .actions,.hero .route{animation:none!important}.reveal{opacity:1;transform:none;transition:none}.card:hover,.tip:hover,.btn:hover{transform:none}}
