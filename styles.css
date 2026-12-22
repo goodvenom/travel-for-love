@@ -131,3 +131,15 @@ header.site.scrolled{box-shadow:0 10px 30px rgba(8,28,21,.35)}
 .sv-prev,.sv-next{background:rgba(255,255,255,.14);border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:26px;cursor:pointer;flex:0 0 auto}
 @media(max-width:640px){.sv-prev,.sv-next{display:none}.hl{width:76px}.hl-ring{width:66px;height:66px}}
 @media(prefers-reduced-motion:reduce){.sv-bars i.now b{animation:none;transform:scaleX(1)}}
+
+.ig-stats{padding:22px 0 6px;background:#fff}
+.ig-bar{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.ig-bar img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #dbdbdb;padding:2px}
+.ig-id{display:flex;flex-direction:column;gap:2px;font-family:system-ui,sans-serif}
+.ig-id strong{font-size:19px;color:#111}
+.ig-id span{font-size:13px;color:#737373}
+.ig-nums{display:flex;gap:34px;margin-left:auto;font-family:system-ui,sans-serif;text-align:center}
+.ig-nums strong{display:block;font-size:18px;color:#111}
+.ig-nums span{font-size:13px;color:#737373}
+.ig-follow{background:#0095f6;color:#fff;font-family:system-ui,sans-serif;font-weight:600;font-size:14px;padding:8px 22px;border-radius:9px;text-decoration:none}
+@media(max-width:640px){.ig-nums{margin-left:0;gap:24px}.ig-bar{gap:14px}}
