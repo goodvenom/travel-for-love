@@ -80,18 +80,31 @@ if('IntersectionObserver' in window){
     [/who|about|swasthik/, 'Swasthik is a South India rider and photographer. This blog is his personal journal of 8 trips across Kerala, Karnataka and Tamil Nadu.'],
     [/hi|hello|hey/, 'Hello! Ask me about any place on the blog — Kolukkumalai, Munnar, Guna Caves, Dhanushkodi and more.']
   ];
-  const fab=document.createElement('button'); fab.className='chat-fab'; fab.textContent='💬 Ask about a place';
+  const fab=document.createElement('button'); fab.className='chat-fab'; fab.textContent='💬 Chat with Monica';
   const box=document.createElement('div'); box.className='chat-box';
-  box.innerHTML='<div class="chat-head">Travel for love assistant<small>Answers from Swasthik’s trip stories</small></div><div class="chat-log"></div><div class="chat-chips"></div><form class="chat-form"><input placeholder="Ask: best time for Kolukkumalai?" aria-label="Ask a question"><button>Send</button></form>';
+  box.innerHTML='<div class="chat-head">Monica<small>Travel for love assistant · answers from Swasthik’s stories + web search</small></div><div class="chat-log"></div><div class="chat-chips"></div><form class="chat-form"><input placeholder="Ask: best time for Kolukkumalai?" aria-label="Ask a question"><button>Send</button></form>';
   document.body.append(fab,box);
   const log=box.querySelector('.chat-log'), chips=box.querySelector('.chat-chips'), form=box.querySelector('form'), input=box.querySelector('input');
   const base=location.pathname.includes('/trips/')?'../':'';
   function add(t,who){const d=document.createElement('div');d.className='chat-msg '+who;d.innerHTML=t.replace(/(trips\/[a-z-]+\.html)/g,'<a href="'+base+'$1">$1</a>');log.append(d);log.scrollTop=log.scrollHeight}
+  async function webAnswer(q){
+    try{
+      const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(q)+'&srlimit=1&format=json&origin=*');
+      const j=await r.json(); const hit=j.query&&j.query.search&&j.query.search[0];
+      if(!hit) return null;
+      const r2=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(hit.title));
+      const j2=await r2.json();
+      if(j2.extract) return j2.extract.split('. ').slice(0,3).join('. ')+'. <br><small>Source: <a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(hit.title)+'" target="_blank" rel="noopener">Wikipedia</a> — checked online for you.</small>';
+    }catch(e){}
+    return null;
+  }
   function answer(q){add(q,'me');const s=q.toLowerCase();const hit=KB.find(([re])=>re.test(s));
-    setTimeout(()=>add(hit?hit[1]:'I don’t have that in the blog yet. Try a place name — Kolukkumalai, Munnar, Maidadi, Neelakurinji, Mallalli, Guna Caves, Dolphin Nose, Dhanushkodi — or email Travelfor-love@hotmail.com.','bot'),250)}
+    if(hit){setTimeout(()=>add(hit[1],'bot'),250);return}
+    add('Let me check online for you…','bot');
+    webAnswer(q).then(a=>add(a||'I couldn’t find a clear answer online. Try a place name from the blog, or email Travelfor-love@hotmail.com.','bot'))}
   ['Best time for Kolukkumalai?','Guna Caves fee?','How to reach Dolphin Nose?','Do you organise tours?'].forEach(q=>{
     const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>answer(q);chips.append(b)});
   let greeted=false;
-  fab.onclick=()=>{box.classList.toggle('open');if(!greeted){greeted=true;add('Hi! I’m the Travel for love assistant. Ask me about best time, fees, or how to reach any place on the blog.','bot')}input.focus()};
+  fab.onclick=()=>{box.classList.toggle('open');if(!greeted){greeted=true;add('Hi! I’m Monica, your Travel for love assistant. Ask me about best time, fees, or how to reach any place on the blog.','bot')}input.focus()};
   form.onsubmit=e=>{e.preventDefault();if(input.value.trim()){answer(input.value.trim());input.value=''}};
 })();
