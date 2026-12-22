@@ -89,7 +89,8 @@ if('IntersectionObserver' in window){
   function add(t,who){const d=document.createElement('div');d.className='chat-msg '+who;d.innerHTML=t.replace(/(trips\/[a-z-]+\.html)/g,'<a href="'+base+'$1">$1</a>');log.append(d);log.scrollTop=log.scrollHeight}
   async function webAnswer(q){
     try{
-      const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(q)+'&srlimit=1&format=json&origin=*');
+      const kw=q.toLowerCase().replace(/\b(what|who|where|when|why|how|is|are|the|a|an|of|in|to|tell|me|about|please)\b/g,' ').replace(/\s+/g,' ').trim()||q;
+      const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(kw)+'&srlimit=1&format=json&origin=*');
       const j=await r.json(); const hit=j.query&&j.query.search&&j.query.search[0];
       if(!hit) return null;
       const r2=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(hit.title));
