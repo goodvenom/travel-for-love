@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>http://travelforlove.co.uk/</loc>
-    <lastmod>2026-11-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://travelforlove.co.uk/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/destinations.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/about.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/contact.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/privacy.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/disclosure.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/trips/maidadi-view-point.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/trips/munnar.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/trips/neelakurinji-kote-betta.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/trips/mallalli-falls.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/trips/kolukkumalai.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/trips/guna-caves.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/trips/dolphin-nose-vattakanal.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://travelforlove.co.uk/trips/dhanushkodi.html</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
