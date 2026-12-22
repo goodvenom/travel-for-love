@@ -62,14 +62,3 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.small{font-si
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.feature,.follow,.about-strip{grid-template-columns:1fr}.article{grid-template-columns:1fr}.facts{position:static;order:-1}.tips{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.menu-btn{display:block}.nav nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--forest);flex-direction:column;padding:18px 22px}.nav nav.open{display:flex}.hero .wrap{padding:72px 22px 64px}section{padding:50px 0}.follow{padding:30px 24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card:hover img{transform:none}}
-
-/* Brand wordmark — professional script with TL logo */
-.brand{font-family:"Alex Brush",cursive;font-size:36px;font-weight:400;letter-spacing:.5px;line-height:1;padding:4px 0}
-.brand img{width:46px;height:46px;border:2px solid var(--marigold);box-shadow:0 2px 10px rgba(0,0,0,.35)}
-.brand-foot{font-family:"Alex Brush",cursive;font-size:34px;font-weight:400;color:#fff;margin:0 0 .3em}
-/* Homepage quote band */
-.quote-band{background:var(--forest);color:#fff;text-align:center;padding:54px 0 48px}
-.quote-band img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--marigold);margin:0 auto 16px;display:block}
-.quote-band blockquote{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:clamp(24px,3.6vw,38px);line-height:1.25;max-width:26ch;margin:0 auto 14px;color:#fff}
-.quote-band p{font-size:17px;color:#d9e4da;max-width:62ch;margin:0 auto}
-@media(max-width:640px){.brand{font-size:30px}.brand img{width:40px;height:40px}.quote-band{padding:42px 0 38px}}
