@@ -61,3 +61,37 @@ if('IntersectionObserver' in window){
   mute.addEventListener('click',()=>{muted=!muted;mute.classList.toggle('off',muted);if(muted)stopMusic();else startMusic()});
   addEventListener('keydown',e=>{if(viewer.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 })();
+// Travel for love visitor chatbot (answers from site content only)
+(function(){
+  const KB=[
+    [/kolukkumalai|kolukumalai/, 'Kolukkumalai Peak: best November to May (misty Aug–Oct monsoon). Jeep ride about 1 hour each way — we started at 3 AM for sunrise. Plan 3–4 hours, or stay overnight. Full story: trips/kolukkumalai.html'],
+    [/munnar/, 'Munnar is Kerala tea country at 1,600 m in Idukki district — tea gardens, morning mist, slow travel. Full story: trips/munnar.html'],
+    [/guna|cave/, 'Guna Caves, Kodaikanal: timing 8 AM–4 PM, entry ₹10 (₹20 camera). Caves are fenced off, viewed from a distance. Full story: trips/guna-caves.html'],
+    [/dolphin|vattakanal/, 'Dolphin Nose, Vattakanal: 8 km from Kodaikanal Lake, moderate 3 km trek through pines, no entrance or parking fees. Full story: trips/dolphin-nose-vattakanal.html'],
+    [/dhanushkodi/, 'Dhanushkodi: ruined church, Ashoka pillar, shell stalls and sunset over the sand spit. The town was largely left after the 1964 cyclone. Full story: trips/dhanushkodi.html'],
+    [/mallalli|falls|waterfall/, 'Mallalli Falls is seen from the Kote Betta side in Coorg. Fullest after rain; quieter in dry months. Full story: trips/mallalli-falls.html'],
+    [/neelakurinji|kote|flower|bloom/, 'Neelakurinji blooms once every 12 years in the Western Ghats Shola forests. Swasthik saw it at Kote Betta, Kodagu. Full story: trips/neelakurinji-kote-betta.html'],
+    [/maidadi|kalasa/, 'Maidadi View Point near Kalasa: cars and bikes can drive straight to the summit for sea-of-clouds sunset views. Full story: trips/maidadi-view-point.html'],
+    [/best time|when.*visit|season/, 'Best times: Kolukkumalai Nov–May, waterfalls fullest after rain, hill stations like Munnar reward slow mornings. Tell me a place name and I will give its details.'],
+    [/fee|ticket|entry|price|cost/, 'Known fees: Guna Caves ₹10 (₹20 camera), Dolphin Nose free entry and parking. Other trips on this blog have no entry fee mentioned.'],
+    [/tour|package|book|trip.*organ|send.*people/, 'This is Swasthik’s personal travel blog — he does not organise tours or send people on trips. The stories and tips here help you plan your own visit.'],
+    [/instagram|follow|reel/, 'Follow Swasthik on Instagram: @in_finite_killer (9 posts · 972 followers). Link is in the footer of every page.'],
+    [/contact|email|mail/, 'You can email Swasthik at Travelfor-love@hotmail.com or message on Instagram @in_finite_killer.'],
+    [/who|about|swasthik/, 'Swasthik is a South India rider and photographer. This blog is his personal journal of 8 trips across Kerala, Karnataka and Tamil Nadu.'],
+    [/hi|hello|hey/, 'Hello! Ask me about any place on the blog — Kolukkumalai, Munnar, Guna Caves, Dhanushkodi and more.']
+  ];
+  const fab=document.createElement('button'); fab.className='chat-fab'; fab.textContent='💬 Ask about a place';
+  const box=document.createElement('div'); box.className='chat-box';
+  box.innerHTML='<div class="chat-head">Travel for love assistant<small>Answers from Swasthik’s trip stories</small></div><div class="chat-log"></div><div class="chat-chips"></div><form class="chat-form"><input placeholder="Ask: best time for Kolukkumalai?" aria-label="Ask a question"><button>Send</button></form>';
+  document.body.append(fab,box);
+  const log=box.querySelector('.chat-log'), chips=box.querySelector('.chat-chips'), form=box.querySelector('form'), input=box.querySelector('input');
+  const base=location.pathname.includes('/trips/')?'../':'';
+  function add(t,who){const d=document.createElement('div');d.className='chat-msg '+who;d.innerHTML=t.replace(/(trips\/[a-z-]+\.html)/g,'<a href="'+base+'$1">$1</a>');log.append(d);log.scrollTop=log.scrollHeight}
+  function answer(q){add(q,'me');const s=q.toLowerCase();const hit=KB.find(([re])=>re.test(s));
+    setTimeout(()=>add(hit?hit[1]:'I don’t have that in the blog yet. Try a place name — Kolukkumalai, Munnar, Maidadi, Neelakurinji, Mallalli, Guna Caves, Dolphin Nose, Dhanushkodi — or email Travelfor-love@hotmail.com.','bot'),250)}
+  ['Best time for Kolukkumalai?','Guna Caves fee?','How to reach Dolphin Nose?','Do you organise tours?'].forEach(q=>{
+    const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>answer(q);chips.append(b)});
+  let greeted=false;
+  fab.onclick=()=>{box.classList.toggle('open');if(!greeted){greeted=true;add('Hi! I’m the Travel for love assistant. Ask me about best time, fees, or how to reach any place on the blog.','bot')}input.focus()};
+  form.onsubmit=e=>{e.preventDefault();if(input.value.trim()){answer(input.value.trim());input.value=''}};
+})();
