@@ -95,7 +95,7 @@ if('IntersectionObserver' in window){
       if(txt) return txt+' <br><small>Source: <a href="'+(dj.AbstractURL||'https://duckduckgo.com/?q='+encodeURIComponent(q))+'" target="_blank" rel="noopener">'+(dj.AbstractSource||'DuckDuckGo')+'</a> — checked online for you.</small>';
     }catch(e){}
     try{
-      let kw=q.toLowerCase().replace(/capital of ([a-z ]+)/,'$1'); kw=kw.replace(/\b(what|who|where|when|why|how|is|are|the|a|an|of|in|to|tell|me|about|please)\b/g,' ').replace(/\s+/g,' ').trim()||q;
+      let kw=q.toLowerCase().replace(/capital of ([a-z ]+)/,'$1 capital city'); kw=kw.replace(/\b(what|who|where|when|why|how|is|are|the|a|an|of|in|to|tell|me|about|please)\b/g,' ').replace(/\s+/g,' ').trim()||q;
       const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(kw)+'&srlimit=1&format=json&origin=*');
       const j=await r.json(); const hit=j.query&&j.query.search&&j.query.search[0];
       if(!hit) return null;
