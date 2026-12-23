@@ -105,7 +105,17 @@ if('IntersectionObserver' in window){
     }catch(e){}
     return null;
   }
-  function answer(q){add(q,'me');const s=q.toLowerCase();const hit=KB.find(([re])=>re.test(s));
+  function travelAnswer(q,s){
+    let m=s.match(/how far is (.+?) from (.+)/)||s.match(/distance (?:from )?(.+?) to (.+)/);
+    if(m){const a=m[1].trim(),b=m[2].trim().replace(/[?.]/g,'');
+      return 'Distance depends on the exact route — tap here for live distance, time and directions: <a href="https://www.google.com/maps/dir/'+encodeURIComponent(a)+'/'+encodeURIComponent(b)+'" target="_blank" rel="noopener">Google Maps: '+a+' → '+b+'</a>. Tell me your starting city and I can help plan the trip.'}
+    m=s.match(/(?:how to (?:reach|go to|get to|travel to)?|how do i (?:reach|go to|get to)|route to|directions to)\s+(.+)/);
+    if(m){const dest=m[1].trim().replace(/[?.]/g,'');
+      return 'To reach <b>'+dest+'</b>, distance and time depend on where you start from. Tap for live route, distance and travel time: <a href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+'" target="_blank" rel="noopener">Directions to '+dest+' on Google Maps</a>. Tell me your starting city (example: “Bangalore to '+dest+'”) and I will give the route plan.'}
+    return null}
+  function answer(q){add(q,'me');const s=q.toLowerCase();const trav=travelAnswer(q,s);
+    if(trav){setTimeout(()=>add(trav,'bot'),250);return}
+    const hit=KB.find(([re])=>re.test(s));
     if(hit){setTimeout(()=>add(hit[1],'bot'),250);return}
     add('Let me check online for you…','bot');
     webAnswer(q).then(a=>add(a||'I couldn’t find a clear answer online. Try a place name from the blog, or email Travelfor-love@hotmail.com.','bot'))}
