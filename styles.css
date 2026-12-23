@@ -168,3 +168,9 @@ header.site.scrolled{box-shadow:0 10px 30px rgba(8,28,21,.35)}
 .chat-form{display:flex;gap:8px;padding:12px}
 .chat-form input{flex:1;border:1px solid #ddd;border-radius:999px;padding:10px 13px;font-size:14px;min-width:0}
 .chat-form button{background:#c99a2c;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+.xmas-banner{background:linear-gradient(90deg,#7a1020,#14532d,#7a1020);color:#fff;text-align:center;padding:10px 14px;font:600 15px system-ui,sans-serif;position:relative;z-index:50}
+.xmas-lights{display:flex;justify-content:space-between;padding:6px 10px;background:#10261b;position:relative;z-index:50}
+.xmas-lights i{width:10px;height:10px;border-radius:50%;animation:xblink 1.2s infinite alternate}
+@keyframes xblink{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
+#xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:55}
+.chat-fab{background:#7a1020!important}
