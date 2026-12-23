@@ -115,22 +115,3 @@ if('IntersectionObserver' in window){
   fab.onclick=()=>{box.classList.toggle('open');if(!greeted){greeted=true;add('Hi! I’m Monica, your Travel for love assistant. Ask me about best time, fees, or how to reach any place on the blog.','bot')}input.focus()};
   form.onsubmit=e=>{e.preventDefault();if(input.value.trim()){answer(input.value.trim());input.value=''}};
 })();
-// Christmas celebration theme
-(function(){
-  const banner=document.createElement('div');banner.className='xmas-banner';
-  banner.textContent='🎄 Merry Christmas from Travel for love! Wishing you joyful rides and new destinations 🎅✨';
-  const lights=document.createElement('div');lights.className='xmas-lights';
-  const colors=['#ff4757','#ffd32a','#2ed573','#1e90ff','#eccc68','#ff6b81'];
-  for(let i=0;i<36;i++){const d=document.createElement('i');d.style.background=colors[i%6];d.style.boxShadow='0 0 12px '+colors[i%6];d.style.animationDelay=(i%6*.2)+'s';lights.append(d)}
-  document.body.prepend(lights);document.body.prepend(banner);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const c=document.createElement('canvas');c.id='xmas-snow';document.body.append(c);
-  const x=c.getContext('2d');let W,H,flakes=[];
-  function size(){W=c.width=innerWidth;H=c.height=innerHeight}
-  size();addEventListener('resize',size);
-  for(let i=0;i<110;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.6,s:.4+Math.random()*1.1,o:Math.random()*6.28});
-  (function draw(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.92)';
-    flakes.forEach(f=>{f.y+=f.s;f.x+=Math.sin(f.o+=.01)*.5;if(f.y>H){f.y=-5;f.x=Math.random()*W}
-      x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fill()});
-    requestAnimationFrame(draw)})();
-})();
