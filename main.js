@@ -89,7 +89,13 @@ if('IntersectionObserver' in window){
   function add(t,who){const d=document.createElement('div');d.className='chat-msg '+who;d.innerHTML=t.replace(/(trips\/[a-z-]+\.html)/g,'<a href="'+base+'$1">$1</a>');log.append(d);log.scrollTop=log.scrollHeight}
   async function webAnswer(q){
     try{
-      const kw=q.toLowerCase().replace(/\b(what|who|where|when|why|how|is|are|the|a|an|of|in|to|tell|me|about|please)\b/g,' ').replace(/\s+/g,' ').trim()||q;
+      const d=await fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1&skip_disambig=1');
+      const dj=await d.json();
+      const txt=dj.AbstractText||dj.Answer||(dj.RelatedTopics&&dj.RelatedTopics[0]&&dj.RelatedTopics[0].Text);
+      if(txt) return txt+' <br><small>Source: <a href="'+(dj.AbstractURL||'https://duckduckgo.com/?q='+encodeURIComponent(q))+'" target="_blank" rel="noopener">'+(dj.AbstractSource||'DuckDuckGo')+'</a> — checked online for you.</small>';
+    }catch(e){}
+    try{
+      let kw=q.toLowerCase().replace(/capital of ([a-z ]+)/,'$1'); kw=kw.replace(/\b(what|who|where|when|why|how|is|are|the|a|an|of|in|to|tell|me|about|please)\b/g,' ').replace(/\s+/g,' ').trim()||q;
       const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(kw)+'&srlimit=1&format=json&origin=*');
       const j=await r.json(); const hit=j.query&&j.query.search&&j.query.search[0];
       if(!hit) return null;
