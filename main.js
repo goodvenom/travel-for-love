@@ -72,12 +72,13 @@ if('IntersectionObserver' in window){
     [/mallalli|falls|waterfall/, 'Mallalli Falls is seen from the Kote Betta side in Coorg. Fullest after rain; quieter in dry months. Full story: trips/mallalli-falls.html'],
     [/neelakurinji|kote|flower|bloom/, 'Neelakurinji blooms once every 12 years in the Western Ghats Shola forests. Swasthik saw it at Kote Betta, Kodagu. Full story: trips/neelakurinji-kote-betta.html'],
     [/maidadi|kalasa/, 'Maidadi View Point near Kalasa: cars and bikes can drive straight to the summit for sea-of-clouds sunset views. Full story: trips/maidadi-view-point.html'],
+    [/ooty|nilgiri|toy train/, 'Ooty, Tamilnadu: the Nilgiri Toy Train climbing through misty Nilgiri forests — Ooty at its most magical. Full story: trips/ooty-nilgiri-toy-train.html'],
     [/best time|when.*visit|season/, 'Best times: Kolukkumalai Nov–May, waterfalls fullest after rain, hill stations like Munnar reward slow mornings. Tell me a place name and I will give its details.'],
     [/fee|ticket|entry|price|cost/, 'Known fees: Guna Caves ₹10 (₹20 camera), Dolphin Nose free entry and parking. Other trips on this blog have no entry fee mentioned.'],
     [/tour|package|book|trip.*organ|send.*people/, 'This is Swasthik’s personal travel blog — he does not organise tours or send people on trips. The stories and tips here help you plan your own visit.'],
     [/instagram|follow|reel/, 'Follow Swasthik on Instagram: @in_finite_killer (9 posts · 972 followers). Link is in the footer of every page.'],
     [/contact|email|mail/, 'You can email Swasthik at Travelfor-love@hotmail.com or message on Instagram @in_finite_killer.'],
-    [/who|about|swasthik/, 'Swasthik is a South India rider and photographer. This blog is his personal journal of 8 trips across Kerala, Karnataka and Tamil Nadu.'],
+    [/who|about|swasthik/, 'Swasthik is a South India rider and photographer. This blog is his personal journal of 9 trips across Kerala, Karnataka and Tamil Nadu.'],
     [/hi|hello|hey/, 'Hello! Ask me about any place on the blog — Kolukkumalai, Munnar, Guna Caves, Dhanushkodi and more.']
   ];
   const fab=document.createElement('button'); fab.className='chat-fab'; fab.textContent='💬 Chat with Monica';
@@ -95,7 +96,8 @@ if('IntersectionObserver' in window){
       if(txt) return txt+' <br><small>Source: <a href="'+(dj.AbstractURL||'https://duckduckgo.com/?q='+encodeURIComponent(q))+'" target="_blank" rel="noopener">'+(dj.AbstractSource||'DuckDuckGo')+'</a> — checked online for you.</small>';
     }catch(e){}
     try{
-      let kw=q.toLowerCase().replace(/capital of ([a-z ]+)/,'$1 capital city'); kw=kw.replace(/\b(what|who|where|when|why|how|is|are|the|a|an|of|in|to|tell|me|about|please)\b/g,' ').replace(/\s+/g,' ').trim()||q;
+      const cap=q.toLowerCase().match(/capital(?: city)? of ([a-z ]+?)[?.!]*$/);
+      let kw=cap?cap[1].trim():q.toLowerCase().replace(/\b(what|who|where|when|why|how|is|are|the|a|an|of|in|to|tell|me|about|please)\b/g,' ').replace(/\s+/g,' ').trim()||q;
       const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(kw)+'&srlimit=1&format=json&origin=*');
       const j=await r.json(); const hit=j.query&&j.query.search&&j.query.search[0];
       if(!hit) return null;
@@ -109,7 +111,7 @@ if('IntersectionObserver' in window){
     let m=s.match(/how far is (.+?) from (.+)/)||s.match(/distance (?:from )?(.+?) to (.+)/);
     if(m){const a=m[1].trim(),b=m[2].trim().replace(/[?.]/g,'');
       return 'Distance depends on the exact route — tap here for live distance, time and directions: <a href="https://www.google.com/maps/dir/'+encodeURIComponent(a)+'/'+encodeURIComponent(b)+'" target="_blank" rel="noopener">Google Maps: '+a+' → '+b+'</a>. Tell me your starting city and I can help plan the trip.'}
-    m=s.match(/(?:how to (?:reach|go to|get to|travel to)?|how do i (?:reach|go to|get to)|route to|directions to)\s+(.+)/);
+    m=s.match(/(?:how to (?:(?:reach|go to|get to|travel to)\s+)?|how do i (?:reach|go to|get to)\s+|route to\s+|directions to\s+)(.+)/);
     if(m){const dest=m[1].trim().replace(/[?.]/g,'');
       return 'To reach <b>'+dest+'</b>, distance and time depend on where you start from. Tap for live route, distance and travel time: <a href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+'" target="_blank" rel="noopener">Directions to '+dest+' on Google Maps</a>. Tell me your starting city (example: “Bangalore to '+dest+'”) and I will give the route plan.'}
     return null}
