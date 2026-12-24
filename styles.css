@@ -313,7 +313,7 @@ footer p{line-height:1.75}
   .nav nav a{padding:13px 0;border-bottom:1px solid var(--line-soft)}
   .hero .wrap{padding:76px 20px 0}
   .hero h1{font-size:clamp(40px,11.5vw,52px)}
-  .feature>img{min-height:300px;max-height:420px}
+  .feature>img{min-height:300px;max-height:380px}
   .hero p{font-size:17px}
   .route{margin-top:40px;flex-direction:column}
   .route span{padding:12px 0;margin-right:0}
@@ -352,5 +352,5 @@ h1,h2{letter-spacing:-.01em}
 .gallery figure:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(11,61,44,.2)}
 ::selection{background:#DFBE5F;color:#0B3D2C}
 @media(prefers-reduced-motion:reduce){.story-hero img{animation:none}.card,.btn{transition:none}}
-.gallery video{max-height:520px;margin:0 auto;display:block}
-@media(max-width:700px){.gallery video{max-height:420px}}
+.gallery video{max-height:440px;margin:0 auto;display:block}
+@media(max-width:700px){.gallery video{max-height:380px}}
