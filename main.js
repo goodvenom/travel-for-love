@@ -139,3 +139,9 @@ var x=c.getContext('2d'),W,H,flakes=[];function rs(){W=c.width=innerWidth;H=c.he
 for(var i=0;i<90;i++)flakes.push({x:Math.random()*2000,y:Math.random()*1200,r:1+Math.random()*2.5,s:.4+Math.random()});
 (function snow(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.9)';flakes.forEach(function(f){x.beginPath();x.arc(f.x%W,f.y%H,f.r,0,7);x.fill();f.y+=f.s;f.x+=Math.sin(f.y/40)*.4});requestAnimationFrame(snow)})();
 })();
+// Santa flying left to right every 30s (Christmas period, homepage)
+(function(){if(new Date()>=new Date('2026-12-30T00:00:00+05:30'))return;if(!/(^\/$|index\.html$)/.test(location.pathname))return;
+var s=document.createElement('div');s.textContent='🦌🦌🛷🎅';s.style.cssText='position:fixed;top:90px;left:-260px;font-size:44px;z-index:9999;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))';document.body.appendChild(s);
+function fly(){s.style.transition='none';s.style.left='-260px';requestAnimationFrame(function(){requestAnimationFrame(function(){s.style.transition='left 9s linear';s.style.left='110vw'})})}
+fly();setInterval(fly,30000);
+})();
