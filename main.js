@@ -127,3 +127,5 @@ if('IntersectionObserver' in window){
   fab.onclick=()=>{box.classList.toggle('open');if(!greeted){greeted=true;add('Hi! I’m Monica, your Travel for love assistant. Ask me about best time, fees, or how to reach any place on the blog.','bot')}input.focus()};
   form.onsubmit=e=>{e.preventDefault();if(input.value.trim()){answer(input.value.trim());input.value=''}};
 })();
+// One video at a time: pause others when a video plays
+document.addEventListener('play',function(e){if(e.target.tagName==='VIDEO'){document.querySelectorAll('video').forEach(function(v){if(v!==e.target&&!v.paused)v.pause()})}},true);
