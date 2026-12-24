@@ -143,5 +143,5 @@ for(var i=0;i<90;i++)flakes.push({x:Math.random()*2000,y:Math.random()*1200,r:1+
 (function(){if(new Date()>=new Date('2026-12-30T00:00:00+05:30'))return;if(!/(^\/$|index\.html$)/.test(location.pathname))return;
 var s=document.createElement('div');s.textContent='🦌🦌🛷🎅';s.style.cssText='position:fixed;top:90px;left:-260px;font-size:44px;z-index:9999;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))';document.body.appendChild(s);
 function fly(){s.style.transition='none';s.style.left='-260px';requestAnimationFrame(function(){requestAnimationFrame(function(){s.style.transition='left 9s linear';s.style.left='110vw'})})}
-fly();setInterval(fly,30000);
+fly();setInterval(fly,10000);
 })();
