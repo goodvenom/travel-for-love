@@ -93,7 +93,7 @@ if('IntersectionObserver' in window){
       const d=await fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1&skip_disambig=1');
       const dj=await d.json();
       const txt=dj.AbstractText||dj.Answer||(dj.RelatedTopics&&dj.RelatedTopics[0]&&dj.RelatedTopics[0].Text);
-      if(txt) return txt+' <br><small>Source: <a href="'+(dj.AbstractURL||'https://duckduckgo.com/?q='+encodeURIComponent(q))+'" target="_blank" rel="noopener">'+(dj.AbstractSource||'DuckDuckGo')+'</a> — checked online for you.</small>';
+      if(txt) return txt+' <br><small>Source: <a href="'+(dj.AbstractURL||'https://duckduckgo.com/?q='+encodeURIComponent(q))+'" target="_blank" rel="noopener">'+(dj.AbstractSource||'DuckDuckGo')+'</a> — checked online for you.</small>';}
     }catch(e){}
     try{
       const cap=q.toLowerCase().match(/capital(?: city)? of ([a-z ]+?)[?.!]*$/);
@@ -103,7 +103,7 @@ if('IntersectionObserver' in window){
       if(!hit) return null;
       const r2=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(hit.title));
       const j2=await r2.json();
-      if(j2.extract){let ex=j2.extract; if(cap){const sent=ex.split('. ').find(x=>/capital/i.test(x)); if(sent) ex=sent+'.'} else ex=ex.split('. ').slice(0,3).join('. ')+'.'; return ex+' <br><small>Source: <a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(hit.title)+'" target="_blank" rel="noopener">Wikipedia</a> — checked online for you.</small>';
+      if(j2.extract){let ex=j2.extract; if(cap){const sent=ex.split('. ').find(x=>/capital/i.test(x)); if(sent) ex=sent+'.'} else ex=ex.split('. ').slice(0,3).join('. ')+'.'; return ex+' <br><small>Source: <a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(hit.title)+'" target="_blank" rel="noopener">Wikipedia</a> — checked online for you.</small>';}
     }catch(e){}
     return null;
   }
