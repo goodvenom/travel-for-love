@@ -143,7 +143,7 @@ for(var i=0;i<90;i++)flakes.push({x:Math.random()*2000,y:Math.random()*1200,r:1+
 (function(){if(new Date()>=new Date('2026-12-30T00:00:00+05:30'))return;if(!/(^\/$|index\.html$)/.test(location.pathname))return;
 var sc=document.createElement('script');sc.src='https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.3/dist/dotlottie-wc.js';sc.type='module';document.head.appendChild(sc);
 var s=document.createElement('dotlottie-wc');s.setAttribute('src','https://assets-v2.lottiefiles.com/a/19519b2a-1183-11ee-9c4e-536644d06dd7/nGNG9LAinm.lottie');s.setAttribute('autoplay','');s.setAttribute('loop','');
-s.style.cssText='position:fixed;top:40px;left:-540px;width:520px;height:340px;z-index:9999;pointer-events:none;background:transparent';document.body.appendChild(s);
+s.style.cssText='position:fixed;top:80px;left:-540px;width:520px;height:340px;z-index:9999;pointer-events:none;background:transparent';document.body.appendChild(s);
 function fly(){s.style.transition='none';s.style.left='-320px';requestAnimationFrame(function(){requestAnimationFrame(function(){s.style.transition='left 12s linear';s.style.left='110vw'})})}
 fly();setInterval(fly,30000);
 })();
