@@ -337,3 +337,18 @@ footer p{line-height:1.75}
   .card:hover img,.feature:hover>img,.gallery figure:hover img{transform:none}
 }
 .gallery video{aspect-ratio:9/16!important;object-fit:cover}
+/* Premium polish v2 */
+html{scroll-behavior:smooth}
+.card{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(11,61,44,.22)}
+.card .img img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .img img{transform:scale(1.08)}
+.story-hero img{animation:heroZoom 18s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+h1,h2{letter-spacing:-.01em}
+.btn{transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,61,44,.25)}
+.gallery figure{transition:transform .4s,box-shadow .4s}
+.gallery figure:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(11,61,44,.2)}
+::selection{background:#DFBE5F;color:#0B3D2C}
+@media(prefers-reduced-motion:reduce){.story-hero img{animation:none}.card,.btn{transition:none}}
