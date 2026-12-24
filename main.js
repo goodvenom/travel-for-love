@@ -103,7 +103,7 @@ if('IntersectionObserver' in window){
       if(!hit) return null;
       const r2=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(hit.title));
       const j2=await r2.json();
-      if(j2.extract) return j2.extract.split('. ').slice(0,3).join('. ')+'. <br><small>Source: <a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(hit.title)+'" target="_blank" rel="noopener">Wikipedia</a> — checked online for you.</small>';
+      if(j2.extract){let ex=j2.extract; if(cap){const sent=ex.split('. ').find(x=>/capital/i.test(x)); if(sent) ex=sent+'.'} else ex=ex.split('. ').slice(0,3).join('. ')+'.'; return ex+' <br><small>Source: <a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(hit.title)+'" target="_blank" rel="noopener">Wikipedia</a> — checked online for you.</small>';
     }catch(e){}
     return null;
   }
