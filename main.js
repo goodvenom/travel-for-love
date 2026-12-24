@@ -93,7 +93,7 @@ if('IntersectionObserver' in window){
       const d=await fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1&skip_disambig=1');
       const dj=await d.json();
       const txt=dj.AbstractText||dj.Answer||(dj.RelatedTopics&&dj.RelatedTopics[0]&&dj.RelatedTopics[0].Text);
-      if(txt) return txt+' <br><small>Source: <a href="'+(dj.AbstractURL||'https://duckduckgo.com/?q='+encodeURIComponent(q))+'" target="_blank" rel="noopener">'+(dj.AbstractSource||'DuckDuckGo')+'</a> — checked online for you.</small>';}
+      if(txt) return txt+' <br><small>Source: <a href="'+(dj.AbstractURL||'https://duckduckgo.com/?q='+encodeURIComponent(q))+'" target="_blank" rel="noopener">'+(dj.AbstractSource||'DuckDuckGo')+'</a> — checked online for you.</small>';
     }catch(e){}
     try{
       const cap=q.toLowerCase().match(/capital(?: city)? of ([a-z ]+?)[?.!]*$/);
