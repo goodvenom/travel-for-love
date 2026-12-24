@@ -139,11 +139,3 @@ var x=c.getContext('2d'),W,H,flakes=[];function rs(){W=c.width=innerWidth;H=c.he
 for(var i=0;i<90;i++)flakes.push({x:Math.random()*2000,y:Math.random()*1200,r:1+Math.random()*2.5,s:.4+Math.random()});
 (function snow(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.9)';flakes.forEach(function(f){x.beginPath();x.arc(f.x%W,f.y%H,f.r,0,7);x.fill();f.y+=f.s;f.x+=Math.sin(f.y/40)*.4});requestAnimationFrame(snow)})();
 })();
-// Lottie Santa sleigh passing homepage (Christmas period)
-(function(){if(new Date()>=new Date('2026-12-30T00:00:00+05:30'))return;if(!/(^\/$|index\.html$)/.test(location.pathname))return;
-var sc=document.createElement('script');sc.src='https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js';document.head.appendChild(sc);
-var s=document.createElement('lottie-player');s.setAttribute('src','https://assets-v2.lottiefiles.com/a/4c1de192-1167-11ee-8aab-87b96e16ee82/aIB3OZXv7p.lottie');s.setAttribute('background','transparent');s.setAttribute('speed','1');s.setAttribute('loop','');s.setAttribute('autoplay','');
-s.style.cssText='position:fixed;top:60px;left:-320px;width:300px;height:200px;z-index:9999;pointer-events:none;background:transparent';document.body.appendChild(s);
-function fly(){s.style.transition='none';s.style.left='-320px';requestAnimationFrame(function(){requestAnimationFrame(function(){s.style.transition='left 10s linear';s.style.left='110vw'})})}
-fly();setInterval(fly,10000);
-})();
