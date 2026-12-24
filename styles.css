@@ -336,3 +336,4 @@ footer p{line-height:1.75}
   .card:hover,.tip:hover,.btn:hover,.ig-follow:hover{transform:none}
   .card:hover img,.feature:hover>img,.gallery figure:hover img{transform:none}
 }
+.gallery video{aspect-ratio:9/16!important;object-fit:cover}
