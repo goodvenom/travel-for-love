@@ -147,3 +147,24 @@ s.style.cssText='position:fixed;top:80px;left:-540px;width:520px;height:340px;z-
 function fly(){s.style.transition='none';s.style.left='-320px';requestAnimationFrame(function(){requestAnimationFrame(function(){s.style.transition='left 12s linear';s.style.left='110vw'})})}
 fly();setInterval(fly,30000);
 })();
+
+// New Year countdown + fireworks
+(function(){var target=new Date('2027-01-01T00:00:00+05:30').getTime(),now=Date.now();
+if(now>target+86400000)return;
+var bar=document.createElement('div');bar.id='nyBar';
+bar.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9998;background:linear-gradient(90deg,#1a1033,#4a148c);color:#ffd700;padding:10px 18px;border-radius:999px;font:700 15px Inter,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);text-align:center;white-space:nowrap';
+document.body.appendChild(bar);
+function tick(){var d=target-Date.now();
+if(d<=0){bar.textContent='🎆 Happy New Year 2027! 🎉';fireworks();clearInterval(iv);return;}
+var days=Math.floor(d/86400000),h=Math.floor(d/3600000)%24,m=Math.floor(d/60000)%60,s=Math.floor(d/1000)%60;
+bar.textContent='🎆 New Year in '+days+'d '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+var iv=setInterval(tick,1000);tick();
+function fireworks(){var c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;z-index:9997;pointer-events:none';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);var x=c.getContext('2d'),parts=[];
+function burst(){var bx=Math.random()*c.width,by=Math.random()*c.height*0.5+50,col='hsl('+Math.random()*360+',100%,65%)';
+for(var i=0;i<80;i++){var a=Math.random()*6.28,v=Math.random()*5+1;parts.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:70,col:col});}}
+var bi=setInterval(burst,600);burst();
+(function anim(){x.clearRect(0,0,c.width,c.height);parts=parts.filter(function(p){return p.life>0});
+parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.life--;x.globalAlpha=p.life/70;x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.5,0,6.28);x.fill();});
+x.globalAlpha=1;if(parts.length||bi)requestAnimationFrame(anim);})();
+setTimeout(function(){clearInterval(bi);bi=null;setTimeout(function(){c.remove()},4000)},30000);}
+})();
