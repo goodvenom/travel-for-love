@@ -356,3 +356,14 @@ h1,h2{letter-spacing:-.01em}
 @media(max-width:700px){.gallery video{max-height:380px}}
 video:fullscreen{object-fit:contain!important;background:#000;width:100%!important;height:100%!important}
 video:-webkit-full-screen{object-fit:contain!important;background:#000}
+/* 3D transitions */
+body{perspective:1200px}
+main{animation:page3d .7s ease both;transform-origin:top center}
+@keyframes page3d{from{opacity:0;transform:rotateX(4deg) translateY(24px)}to{opacity:1;transform:none}}
+.card{transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.card:hover{transform:translateY(-8px) rotateX(3deg) rotateY(-3deg);box-shadow:0 28px 50px rgba(0,0,0,.22)}
+.gallery figure,.gallery img{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.gallery figure:hover{transform:translateY(-5px) rotateX(2deg)}
+.btn,button{transition:transform .25s}
+.btn:hover,button:hover{transform:translateY(-2px) scale(1.02)}
+@media (prefers-reduced-motion:reduce){main,.card,.gallery figure{animation:none;transition:none}}
