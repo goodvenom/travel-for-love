@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="assets/asset-001.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=premium-magazine-23"></head><body><a class="skip" href="#main">Skip to content</a>
+<link rel="stylesheet" href="styles.css?v=premium-magazine-24"></head><body><a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap"><span class="tb-left">South India · Kerala — Karnataka — Tamil Nadu</span><span class="tb-mid">Personal travel journal · 9 stories</span><a href="https://www.instagram.com/in_finite_killer" rel="noopener">@in_finite_killer</a></div></div><header class="site"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/asset-001.png" alt="Travel for love TL logo">Travel for love</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button><nav id="mainnav" aria-label="Main"><a href="index.html">Home</a><a href="destinations.html">Destinations</a><a href="trader.html" aria-current="page">Trader</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><main id="main"><div class="wrap" style="padding:60px 20px;max-width:900px">
 <p class="meta">Gold · Bitcoin · Indian F&amp;O</p><h1>The Trader</h1>
@@ -26,4 +26,36 @@
 <div><h3 style="color:#fff">Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="about.html">About Swasthik</a></li><li><a href="contact.html">Contact</a></li></ul></div>
 <div><h3 style="color:#fff">Trust &amp; legal</h3><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="disclosure.html">Disclosure</a></li><li><a href="https://www.instagram.com/in_finite_killer" rel="noopener">Instagram @in_finite_killer</a></li><li><a href="mailto:Travelfor-love@hotmail.com">Travelfor-love@hotmail.com</a></li></ul></div>
 </div><p class="small">© 2026 Travel for love — Swasthik. Photos and stories are my own; please ask before reusing them.</p></div></footer>
-<script src="main.js?v=premium-magazine-23" defer></script></body></html>
+<script src="main.js?v=premium-magazine-24" defer></script><script>
+// Design F purple pro terminal background (Trader page only)
+(function(){var c=document.createElement('canvas');c.id='tradeBg';
+c.style.cssText='position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0e081c';
+document.body.appendChild(c);var x=c.getContext('2d'),W,H;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+var candles=[],p=0.55;
+for(var i=0;i<60;i++){var o=p;p+=(Math.random()-0.54)*0.09;p=Math.max(0.18,Math.min(0.82,p));candles.push([o,p,Math.random()]);}
+var off=0;
+(function draw(){x.fillStyle='#0e081c';x.fillRect(0,0,W,H);
+var g=x.createRadialGradient(W*0.8,H*0.12,10,W*0.8,H*0.12,420);g.addColorStop(0,'rgba(150,90,255,0.35)');g.addColorStop(1,'rgba(150,90,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.strokeStyle='rgba(255,255,255,0.06)';x.lineWidth=1;
+for(var i=0;i<W;i+=45){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}
+for(var j=0;j<H;j+=45){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke();}
+x.fillStyle='rgba(200,180,240,0.55)';x.font='12px Inter,sans-serif';
+['4,520','4,480','4,440','4,400','4,360'].forEach(function(s,k){x.fillText(s,W-52,80+k*H/6);});
+off=(off+0.7)%42;var pts=[];
+candles.forEach(function(cd,i){var cx=i*42-off;if(cx<-50||cx>W+50)return;
+var oy=cd[0]*H,cy=cd[1]*H,up=cy<oy,col=up?'170,120,255':'255,90,160';pts.push([cx+11,cy]);
+x.strokeStyle='rgba('+col+',0.85)';x.lineWidth=3;x.beginPath();x.moveTo(cx+11,Math.min(oy,cy)-15);x.lineTo(cx+11,Math.max(oy,cy)+15);x.stroke();
+x.fillStyle='rgba('+col+',0.92)';var top=Math.min(oy,cy),hh=Math.max(10,Math.abs(cy-oy));
+x.beginPath();x.roundRect(cx,top,22,hh,4);x.fill();
+x.fillStyle='rgba('+col+',0.28)';x.fillRect(cx,H-8-cd[2]*80,22,cd[2]*80);});
+x.strokeStyle='rgba(220,190,255,0.95)';x.lineWidth=3;x.beginPath();
+pts.forEach(function(pt,i){i?x.lineTo(pt[0],pt[1]):x.moveTo(pt[0],pt[1])});x.stroke();
+if(pts.length>15){var ly=pts[15][1];x.strokeStyle='rgba(220,190,255,0.45)';x.lineWidth=1;x.beginPath();x.moveTo(0,ly);x.lineTo(W,ly);x.stroke();
+x.fillStyle='#dcbeff';x.beginPath();x.roundRect(W-128,ly-13,120,26,6);x.fill();
+x.fillStyle='#140a24';x.font='700 12px Inter,sans-serif';x.fillText('XAU 4,472',W-112,ly+4);}
+requestAnimationFrame(draw);})();
+})();
+</script>
+<style>main{background:rgba(255,252,245,0.88);border-radius:24px;margin:24px auto;max-width:980px;box-shadow:0 20px 60px rgba(0,0,0,.35)}</style>
+</body></html>
