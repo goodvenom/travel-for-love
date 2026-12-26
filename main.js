@@ -130,7 +130,7 @@ if('IntersectionObserver' in window){
 // One video at a time: pause others when a video plays
 document.addEventListener('play',function(e){if(e.target.tagName==='VIDEO'){document.querySelectorAll('video').forEach(function(v){if(v!==e.target&&!v.paused)v.pause()})}},true);
 // Christmas theme until 30 Dec 2026, then normal automatically
-(function(){var end=new Date('2026-12-30T00:00:00+05:30');if(new Date()>=end)return;
+(function(){var end=new Date('2026-12-30T00:00:00+05:30');if(new Date()>=end)return;if(!/(^\/$|index\.html$)/.test(location.pathname))return;
 var b=document.createElement('div');b.textContent='🎄 Merry Christmas from Travel for love! Wishing you happy journeys 🎅';
 b.style.cssText='background:linear-gradient(90deg,#7a1020,#0B3D2C);color:#fff;text-align:center;padding:10px 14px;font-weight:700;font-size:15px';
 document.body.prepend(b);
