@@ -387,3 +387,4 @@ main{animation:page3d .7s ease both;transform-origin:top center}
 .gallery figcaption{position:static!important;opacity:1!important;visibility:visible!important;background:transparent}
 .gallery{align-items:start}
 .gallery figure{margin-bottom:28px!important}
+.gallery img{width:100%;aspect-ratio:9/16;object-fit:cover}
