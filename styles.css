@@ -385,3 +385,5 @@ main{animation:page3d .7s ease both;transform-origin:top center}
 .gallery figcaption{display:block;font-size:13.5px;color:var(--muted);padding:8px 4px;font-style:italic}
 .gallery figure{overflow:visible!important;height:auto!important}
 .gallery figcaption{position:static!important;opacity:1!important;visibility:visible!important;background:transparent}
+.gallery{align-items:start}
+.gallery figure{margin-bottom:28px!important}
