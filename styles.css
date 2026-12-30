@@ -388,3 +388,4 @@ main{animation:page3d .7s ease both;transform-origin:top center}
 .gallery{align-items:start}
 .gallery figure{margin-bottom:28px!important}
 .gallery img{width:100%;aspect-ratio:9/16;object-fit:cover}
+.gallery img,.gallery video{width:100%!important;aspect-ratio:9/16!important;object-fit:cover!important;max-height:none!important;height:auto!important;display:block}
