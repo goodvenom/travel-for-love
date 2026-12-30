@@ -168,3 +168,13 @@ parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.life--;x.globalAlpha=
 x.globalAlpha=1;if(parts.length||bi)requestAnimationFrame(anim);})();
 setTimeout(function(){clearInterval(bi);bi=null;setTimeout(function(){c.remove()},4000)},30000);}
 })();
+
+// Premium slider + scroll reveal
+(function(){var track=document.querySelector('.ps-track');if(track){var slides=track.children,dots=document.querySelector('.ps-dots'),i=0;
+for(var k=0;k<slides.length;k++){var d=document.createElement('i');if(k===0)d.className='on';dots.appendChild(d);}
+setInterval(function(){i=(i+1)%slides.length;track.style.transform='translateX(-'+(i*100)+'%)';
+Array.prototype.forEach.call(dots.children,function(d,k){d.className=k===i?'on':''});},4200);}
+var els=document.querySelectorAll('.card,section h2');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+els.forEach(function(el){el.classList.add('reveal');io.observe(el)});}
+})();
