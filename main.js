@@ -179,4 +179,4 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 els.forEach(function(el){el.classList.add('reveal');io.observe(el)});}
 })();
 // Google Analytics (GTM)
-(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-K9Q5SSDM';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());})();
+(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-S4TZHYFCVY';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-S4TZHYFCVY');})();
