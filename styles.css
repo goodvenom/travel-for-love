@@ -393,3 +393,15 @@ main{animation:page3d .7s ease both;transform-origin:top center}
 .gallery figcaption{background:#fff;padding:10px 12px!important}
 @media(max-width:700px){.gallery{grid-template-columns:1fr 1fr!important;gap:12px!important}.gallery img,.gallery video{width:100%!important;height:auto!important}}
 .prose>*,.article p{opacity:1!important;transform:none!important}
+@media(max-width:700px){
+ body{overflow-x:hidden}
+ h1{font-size:34px!important;line-height:1.12!important}
+ h2{font-size:25px!important}
+ p,li{font-size:16px;line-height:1.65}
+ .wrap{padding-left:18px!important;padding-right:18px!important}
+ .article{display:block!important}
+ .facts{margin:18px 0!important;width:auto!important}
+ .gallery{grid-template-columns:1fr 1fr!important;gap:12px!important}
+ .card .body{padding:18px!important}
+ img,video{max-width:100%!important}
+}
