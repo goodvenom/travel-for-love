@@ -392,3 +392,4 @@ main{animation:page3d .7s ease both;transform-origin:top center}
 .gallery figure{margin:0!important;padding:0!important;background:#fff;border-radius:18px;overflow:hidden!important;box-shadow:0 10px 30px rgba(60,45,20,.12)}
 .gallery figcaption{background:#fff;padding:10px 12px!important}
 @media(max-width:700px){.gallery{grid-template-columns:1fr 1fr!important;gap:12px!important}.gallery img,.gallery video{width:100%!important;height:auto!important}}
+.prose>*,.article p{opacity:1!important;transform:none!important}
