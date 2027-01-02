@@ -426,3 +426,4 @@ main{animation:page3d .7s ease both;transform-origin:top center}
  .lede{font-size:17px!important;line-height:1.55!important}
  .wrap{padding-left:16px!important;padding-right:16px!important}
 }
+.gallery img{aspect-ratio:9/16!important;object-fit:cover!important}
