@@ -405,3 +405,11 @@ main{animation:page3d .7s ease both;transform-origin:top center}
  .card .body{padding:18px!important}
  img,video{max-width:100%!important}
 }
+@media(max-width:700px){
+ .grid,.cards{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+ .card .body{padding:12px!important}
+ .card h3{font-size:19px!important;line-height:1.2!important}
+ .card p{font-size:13px!important;line-height:1.5!important}
+ .card .meta{font-size:10px!important;letter-spacing:.08em!important}
+ .card .foot{font-size:10px!important}
+}
